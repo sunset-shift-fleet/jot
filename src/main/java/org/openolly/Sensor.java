@@ -115,8 +115,8 @@ public class Sensor {
 				try {
 					Object o = capture.execute(obj, params, ret, caller, stack);
 					
-					if ( o instanceof Collection collection ) {
-						for ( Object item : collection ) {
+					if ( o instanceof Collection ) {
+						for ( Object item : (Collection)o ) {
 							String safe = SafeString.format( item, debug );
 							boolean matched = Matcher.eval( safe, getPositiveMatchers(), getNegativeMatchers() );
 							if ( matched ) {
