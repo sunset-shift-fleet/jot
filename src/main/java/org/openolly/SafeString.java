@@ -54,23 +54,23 @@ public class SafeString {
 		if ( o == null ) {
 			return "null";
 		}
-		if ( o instanceof String ) {
-			return (String)o;
+		if ( o instanceof String string ) {
+			return string;
 		}
-		if ( o instanceof Entry ) {
-			return formatMapEntry( (Entry)o );
+		if ( o instanceof Entry entry ) {
+			return formatMapEntry( entry );
 		}
-		if ( !readOnly && o instanceof Enumeration ) {
-			return formatEnumeration( (Enumeration)o );
+		if ( !readOnly && o instanceof Enumeration enumeration ) {
+			return formatEnumeration( enumeration );
 		}
 		if ( o.getClass().isArray() ) {
 			return( formatArray( o ) );
 		}
-		if ( o instanceof Collection ) {
-			return Arrays.deepToString(((Collection)o).toArray());
+		if ( o instanceof Collection collection ) {
+			return Arrays.deepToString(collection.toArray());
 		}
-		if ( o instanceof Map ) {
-			return formatMap( (Map)o );
+		if ( o instanceof Map map ) {
+			return formatMap( map );
 		}
 		String ret = "{" + o.getClass() + ":" + o.toString() + "}";
 		if ( debug ) {
